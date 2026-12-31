@@ -1,3 +1,32 @@
+// Analytics events. Sent only when GA4 (gtag.js) is loaded on the page;
+// adding the GA4 tag with the measurement ID to each page head is enough
+// to start collecting these. No personal or form data is sent.
+const trackEvent = (name, params = {}) => {
+  if (typeof window.gtag === "function") {
+    window.gtag("event", name, params);
+  }
+};
+
+document.querySelectorAll("audio").forEach((audio) => {
+  audio.addEventListener("play", () => {
+    const src = audio.getAttribute("src") || "";
+    const sampleName = src.split("/").pop().replace(/\.[^.]+$/, "");
+    trackEvent("sample_play", { sample_name: sampleName });
+  });
+});
+
+document
+  .querySelectorAll('a[href*="quote-form"], a[href*="pricing.html"], a[href$="#voice"]')
+  .forEach((link) => {
+    link.addEventListener("click", () => {
+      trackEvent("cta_click", {
+        cta_text: link.textContent.trim(),
+        cta_href: link.getAttribute("href") || "",
+        page_path: window.location.pathname,
+      });
+    });
+  });
+
 const buttons = document.querySelectorAll(".play-button");
 const isJapanesePage = document.documentElement.lang === "ja";
 
@@ -89,6 +118,8 @@ if (quoteForm) {
         ? "入力内容を反映したメールを開いています。"
         : "Opening your email app with the prepared inquiry.";
     }
+
+    trackEvent("quote_submit", { page_path: window.location.pathname });
 
     window.location.href = mailto;
   });

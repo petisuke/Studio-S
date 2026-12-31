@@ -960,3 +960,50 @@ h3 {
     grid-row: auto;
   }
 }
+
+.rates-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.rates-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.rates-table th,
+.rates-table td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.rates-table thead th {
+  color: var(--navy);
+  background: var(--mint-soft);
+  font-weight: 800;
+}
+
+.rates-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.rates-table td:first-child {
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.rates-included {
+  margin: 0 0 20px;
+  padding-left: 1.2em;
+}
+
+.rates-included li {
+  margin-bottom: 8px;
+}
